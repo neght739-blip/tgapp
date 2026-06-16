@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 투자 채널</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; }
+.wrap { max-width: 400px; margin: 0 auto; }
+.hero { width: 100%; display: block; border-radius: 0 0 16px 16px; }
+.content { padding: 1.25rem 1rem 1.5rem; }
+.badge { display: inline-block; background: #e8f5e9; color: #2e7d32; font-size: 12px; padding: 4px 10px; border-radius: 20px; margin-bottom: 0.75rem; }
+h1 { font-size: 20px; font-weight: 500; color: #111; margin-bottom: 0.5rem; }
+.sub { font-size: 14px; color: #666; margin-bottom: 1.25rem; line-height: 1.6; }
+.highlight { background: #fff9c4; padding: 0 3px; border-radius: 2px; }
+.section-title { font-size: 12px; font-weight: 500; color: #999; margin-bottom: 0.6rem; text-transform: uppercase; letter-spacing: 0.5px; }
+.checklist { list-style: none; margin-bottom: 1.25rem; }
+.checklist li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 0.5px solid #eee; font-size: 14px; color: #111; cursor: pointer; }
+.checklist li:last-child { border-bottom: none; }
+.checkbox { width: 20px; height: 20px; border: 1.5px solid #ccc; border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.15s; }
+.checkbox.checked { background: #1976d2; border-color: #1976d2; }
+.checkbox.checked::after { content: ''; display: block; width: 5px; height: 9px; border: 2px solid white; border-top: none; border-left: none; transform: rotate(45deg) translate(-1px, -1px); }
+.quote { border-left: 3px solid #1976d2; padding: 10px 14px; background: #f5f5f5; border-radius: 0 6px 6px 0; margin-bottom: 1.25rem; font-size: 13px; color: #666; line-height: 1.6; }
+.divider { height: 0.5px; background: #eee; margin: 1rem 0; }
+.btn { width: 100%; padding: 14px; background: #1976d2; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.15s; }
+.btn:hover { background: #1565c0; }
+.btn i { font-size: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" class="hero">
+    <defs>
+      <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#1565c0"/>
+        <stop offset="100%" style="stop-color:#0a2472"/>
+      </linearGradient>
+    </defs>
+    <rect width="400" height="200" fill="url(#grad)"/>
+    <polyline points="40,160 90,120 140,135 190,80 240,95 290,50 350,70" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+    <polyline points="40,160 90,120 140,135 190,80 240,95 290,50 350,70" fill="none" stroke="white" stroke-width="2.5"/>
+    <circle cx="290" cy="50" r="5" fill="#4fc3f7"/>
+    <circle cx="350" cy="70" r="5" fill="#4fc3f7"/>
+    <text x="200" y="105" text-anchor="middle" fill="white" font-size="22" font-weight="500" font-family="sans-serif">📈 AI 투자 채널</text>
+    <text x="200" y="130" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="13" font-family="sans-serif">시장 흐름을 먼저 읽는 사람들</text>
+  </svg>
+
+  <div class="content">
+    <span class="badge">무료 채널</span>
+    <h1>AI 시대, 지금이 투자 기회입니다</h1>
+    <p class="sub">많은 분들이 시장의 흐름을 놓치고 있습니다.<br><span class="highlight">핵심 종목을 미리 아는 것이 수익률을 결정합니다.</span></p>
+
+    <div class="section-title">체크리스트</div>
+    <ul class="checklist">
+      <li onclick="toggle(this)"><div class="checkbox"></div> 별도의 비용 없음</li>
+      <li onclick="toggle(this)"><div class="checkbox"></div> 과도한 마케팅 없음</li>
+      <li onclick="toggle(this)"><div class="checkbox"></div> 상품 판매 목적 없음</li>
+      <li onclick="toggle(this)"><div class="checkbox"></div> 매일 핵심 종목 공유</li>
+    </ul>
+
+    <div class="quote">
+      "기회는 준비된 자에게만 온다"<br>— 워런 버핏
+    </div>
+
+    <div class="divider"></div>
+
+    <button class="btn" onclick="joinGroup()">
+      <i class="ti ti-brand-telegram"></i>
+      무료 채널 입장하기
+    </button>
+  </div>
+</div>
+
+<script>
+function toggle(li) {
+  const cb = li.querySelector('.checkbox');
+  cb.classList.toggle('checked');
+}
+function joinGroup() {
+  const tg = window.Telegram?.WebApp;
+  if (tg) {
+    tg.openTelegramLink('https://t.me/+3lCJW2lMhb9hNTNl');
+  } else {
+    window.open('https://t.me/+3lCJW2lMhb9hNTNl', '_blank');
+  }
+}
+</script>
+</body>
+</html>
